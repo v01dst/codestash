@@ -86,6 +86,19 @@ class SnippetStore:
         self.save()
         return snippet
 
+    def rename(self, key, new_name):
+        snippet = self.get(key)
+        new_name = (new_name or "").strip()
+        if not new_name:
+            raise ValueError("new name must not be empty")
+        if any(s["name"].lower() == new_name.lower() and s is not snippet
+               for s in self._data["snippets"]):
+            raise ValueError(f"a snippet named {new_name!r} already exists")
+        snippet["name"] = new_name
+        snippet["updated"] = _now()
+        self.save()
+        return snippet
+
     def update_tags(self, key, tags):
         snippet = self.get(key)
         snippet["tags"] = list(tags)

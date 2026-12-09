@@ -71,6 +71,17 @@ class TestStore(unittest.TestCase):
             cli.main(["--store", str(self.path), "show", "greet"])
         self.assertIn("echo hi", out.getvalue())
 
+    def test_rename(self):
+        self.store.add("old-name", "code")
+        self.store.add("taken", "x")
+        renamed = self.store.rename("old-name", "new-name")
+        self.assertEqual(renamed["name"], "new-name")
+        self.assertEqual(self.store.get("new-name")["code"], "code")
+        with self.assertRaises(ValueError):
+            self.store.rename("new-name", "taken")
+        with self.assertRaises(ValueError):
+            self.store.rename("new-name", "")
+
     def test_cli_missing_snippet(self):
         self.assertEqual(cli.main(["--store", str(self.path), "show", "ghost"]), 1)
 

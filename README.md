@@ -10,6 +10,7 @@ codestash search "attempt"
 codestash show retry
 codestash copy retry        # to clipboard when a clipboard tool exists
 codestash tag retry net,v2
+codestash rename retry retry-v2
 codestash remove retry
 ```
 

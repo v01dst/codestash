@@ -56,6 +56,10 @@ def build_parser():
     r = sub.add_parser("remove", help="remove a snippet")
     r.add_argument("key")
 
+    rn = sub.add_parser("rename", help="rename a snippet")
+    rn.add_argument("key")
+    rn.add_argument("new_name")
+
     c = sub.add_parser("copy", help="copy a snippet's code to the clipboard")
     c.add_argument("key")
 
@@ -89,6 +93,9 @@ def main(argv=None):
         elif args.command == "remove":
             removed = store.remove(args.key)
             print(f"removed {removed['name']!r}")
+        elif args.command == "rename":
+            snip = store.rename(args.key, args.new_name)
+            print(f"renamed to {snip['name']!r}")
         elif args.command == "copy":
             snip = store.get(args.key)
             if _copy_to_clipboard(snip["code"]):
